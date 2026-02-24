@@ -1,0 +1,30 @@
+<head>
+    <title>Welcome</title>
+</head>
+<body>
+    <a href="{{ path('app_notification') }}">
+        Ceci est un URL relative: {{ path('app_notification') }}
+    </a>
+    <br>
+    <a href="{{ url('app_notification') }}">
+        Ceci est un URL absolu: {{ url('app_notification') }}
+    </a>
+
+    <p> la route actuelle est {{app.current_route}} </p>
+    <p>
+        {% if app.user %}
+            Bonjour, {{ app.user.FullName }}
+        {% else %}
+            Vous n'etes pas connecte. Cliquer ici pour vous connecter.
+        {% endif %}
+    </p>
+    <p>
+        Votre session contient:
+        {{ dump(app.session) }}
+    </p>
+    <p>
+        Votre Objet Request contient:
+        {{ dump(app.request) }}
+    </p>
+
+</body>
